@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediConnect — Book a Doctor's Appointment Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#" class="logo" data-nav="search">Medi<span>Connect</span></a>
+    <nav class="nav-links">
+      <a href="#" data-nav="search">Find Doctors</a>
+      <a href="#" data-nav="appointments">My Appointments</a>
+    </nav>
+    <a href="#" class="btn btn-primary" data-nav="search">Book Appointment</a>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ============ VIEW: SEARCH ============ -->
+  <section class="view" id="view-search">
+
+    <div class="hero">
+      <p class="eyebrow">Trusted by 12,000+ patients</p>
+      <h1>Book a doctor's appointment<br>in minutes, not phone calls.</h1>
+      <p class="hero-sub">Search verified doctors, check real-time availability, and confirm your slot online — no more double-bookings or long hold times.</p>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search by doctor name or specialty...">
+        <button class="btn btn-primary" id="searchBtn">Search</button>
+      </div>
+
+      <div class="specialty-chips" id="specialtyChips">
+        <button class="chip active" data-specialty="all">All</button>
+        <button class="chip" data-specialty="General Physician">General Physician</button>
+        <button class="chip" data-specialty="Dermatologist">Dermatologist</button>
+        <button class="chip" data-specialty="Pediatrician">Pediatrician</button>
+        <button class="chip" data-specialty="Cardiologist">Cardiologist</button>
+        <button class="chip" data-specialty="Dentist">Dentist</button>
+        <button class="chip" data-specialty="Orthopedic">Orthopedic</button>
+        <button class="chip" data-specialty="Gynecologist">Gynecologist</button>
+        <button class="chip" data-specialty="ENT Specialist">ENT Specialist</button>
+      </div>
+
+      <div class="trust-stats">
+        <div><strong>150+</strong><span>Verified Doctors</span></div>
+        <div><strong>4.8★</strong><span>Average Rating</span></div>
+        <div><strong>&lt;5 min</strong><span>Avg. Booking Time</span></div>
+        <div><strong>100%</strong><span>Encrypted Records</span></div>
+      </div>
+    </div>
+
+    <div class="results-head">
+      <h2 id="resultsHeading">All Doctors</h2>
+      <p id="resultsCount"></p>
+    </div>
+    <div class="doctor-grid" id="doctorGrid"><!-- rendered by JS --></div>
+  </section>
+
+  <!-- ============ VIEW: DOCTOR DETAIL + SLOT SELECT ============ -->
+  <section class="view hidden" id="view-doctor">
+    <button class="back-btn" data-nav="search">← Back to search</button>
+
+    <div class="doctor-detail-card">
+      <img id="dDocPhoto" src="" alt="Doctor photo" class="doctor-detail-photo">
+      <div class="doctor-detail-info">
+        <h2 id="dDocName"></h2>
+        <p class="doctor-detail-spec" id="dDocSpecialty"></p>
+        <div class="doctor-detail-meta">
+          <span id="dDocExp"></span>
+          <span id="dDocRating"></span>
+          <span id="dDocFee"></span>
+        </div>
+        <p class="doctor-detail-bio" id="dDocBio"></p>
+      </div>
+    </div>
+
+    <div class="slot-section">
+      <h3>Select a date</h3>
+      <div class="date-tabs" id="dateTabs"><!-- rendered by JS --></div>
+
+      <h3>Available time slots</h3>
+      <div class="slot-grid" id="slotGrid"><!-- rendered by JS --></div>
+
+      <div class="slot-legend">
+        <span><i class="legend-dot available"></i> Available</span>
+        <span><i class="legend-dot booked"></i> Booked</span>
+        <span><i class="legend-dot selected"></i> Selected</span>
+      </div>
+
+      <button class="btn btn-primary full-width" id="continueToBookingBtn" disabled>Continue</button>
+    </div>
+  </section>
+
+  <!-- ============ VIEW: PATIENT DETAILS ============ -->
+  <section class="view hidden" id="view-booking">
+    <button class="back-btn" data-nav="doctor">← Back to time slots</button>
+
+    <div class="booking-layout">
+      <form class="patient-form" id="patientForm">
+        <h2>Patient details</h2>
+        <p class="step-sub">This information is encrypted and shared only with your selected doctor's clinic.</p>
+
+        <label>Full Name
+          <input type="text" id="patientName" required placeholder="Patient's full name">
+        </label>
+        <div class="form-row">
+          <label>Phone Number
+            <input type="tel" id="patientPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="9876543210">
+          </label>
+          <label>Date of Birth
+            <input type="date" id="patientDob" required>
+          </label>
+        </div>
+        <label>Email Address
+          <input type="email" id="patientEmail" required placeholder="you@example.com">
+        </label>
+        <label>Reason for Visit
+          <textarea id="patientReason" rows="3" placeholder="Briefly describe your symptoms or reason for the visit"></textarea>
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="firstVisit">
+          This is my first visit to this doctor
+        </label>
+
+        <div class="security-note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="1.8"/></svg>
+          Your medical information is encrypted and protected under our privacy policy.
+        </div>
+
+        <button type="submit" class="btn btn-primary full-width">Confirm Booking</button>
+      </form>
+
+      <aside class="booking-summary">
+        <h3>Appointment Summary</h3>
+        <div class="summary-row"><span>Doctor</span><span id="sumDoctor"></span></div>
+        <div class="summary-row"><span>Specialty</span><span id="sumSpecialty"></span></div>
+        <div class="summary-row"><span>Date</span><span id="sumDate"></span></div>
+        <div class="summary-row"><span>Time</span><span id="sumTime"></span></div>
+        <div class="summary-row total"><span>Consultation Fee</span><span id="sumFee"></span></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ VIEW: CONFIRMATION ============ -->
+  <section class="view hidden" id="view-confirm">
+    <div class="confirm-box">
+      <div class="confirm-icon">✓</div>
+      <h2>Appointment confirmed!</h2>
+      <p class="step-sub">Booking reference <strong id="confirmRef"></strong></p>
+
+      <div class="confirm-card">
+        <div class="summary-row"><span>Doctor</span><span id="cDoctor"></span></div>
+        <div class="summary-row"><span>Date &amp; Time</span><span id="cDateTime"></span></div>
+        <div class="summary-row"><span>Patient</span><span id="cPatient"></span></div>
+      </div>
+
+      <p class="confirm-note">A confirmation with these details has been sent to your email. Please arrive 10 minutes early.</p>
+
+      <div class="confirm-actions">
+        <button class="btn btn-outline" data-nav="search">Book Another Appointment</button>
+        <button class="btn btn-primary" data-nav="appointments">View My Appointments</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VIEW: MY APPOINTMENTS ============ -->
+  <section class="view hidden" id="view-appointments">
+    <div class="results-head">
+      <h2>My Appointments</h2>
+      <p id="appointmentsCount"></p>
+    </div>
+    <div class="appointments-list" id="appointmentsList"><!-- rendered by JS --></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 MediConnect — demo project by Dinesh Babu</span>
+    <span>All appointment data is stored locally in your browser.</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
